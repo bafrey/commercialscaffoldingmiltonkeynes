@@ -23,6 +23,8 @@ npx wrangler pages dev dist --ip 127.0.0.1 --port 4173
 
 The existing Vercel project is `commercialscaffoldingmiltonkeynes` in the Session Media team. The repository root is the application root. `npm run vercel-build` creates Vercel Build Output API files and runs the static/Worker checks. Only `.vercel/output/static/` is published, with the routing and headers in `.vercel/output/config.json`.
 
+`main` creates Preview deployments through the Git integration. Vercel’s production branch is the reserved `production` branch; automatic deployment from it is disabled. After reviewing a preview, assign it to `commercialscaffoldingmiltonkeynes.vercel.app` with `vercel alias set` to update the shared staging link.
+
 All staging pages are noindex. The quote endpoint returns 503 until a real receiving inbox and delivery integration are configured and tested. The registered .co.uk domain is not connected by this repository setup.
 
 ## Browser checks

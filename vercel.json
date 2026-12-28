@@ -5,6 +5,9 @@
   "installCommand": "npm install --ignore-scripts --no-audit --no-fund",
   "outputDirectory": ".vercel/output/static",
   "git": {
-    "deploymentEnabled": false
+    "deploymentEnabled": {
+      "main": true,
+      "production": false
+    }
   }
 }
