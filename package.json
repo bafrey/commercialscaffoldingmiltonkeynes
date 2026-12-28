@@ -1,0 +1,17 @@
+{
+  "name": "commercial-scaffolding-milton-keynes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:preview": "node scripts/build-vercel-preview.mjs",
+    "check": "node scripts/check.mjs",
+    "check:worker": "node scripts/worker-check.mjs",
+    "check:browser": "node scripts/browser-check.mjs",
+    "vercel-build": "npm run build:preview && npm run check && npm run check:worker"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

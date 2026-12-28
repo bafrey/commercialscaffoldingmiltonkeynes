@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.env*
+!.env.example
+.DS_Store
+.vercel
+
+# Generated builds and source photographs (optimised site assets are tracked)
+dist/
+assets/*.jpg
+*.log

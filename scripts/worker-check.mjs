@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import worker from '../_worker.js';
+import config from '../site.config.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const checks = [];
+let assetRequests = 0;
+const env = { ASSETS: { async fetch(request) {
+  assetRequests += 1;
+  const url = new URL(request.url);
+  let file = path.join(root, 'dist', url.pathname);
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  if (!fs.existsSync(file)) return new Response('Not found', {status:404});
+  return new Response(fs.readFileSync(file), {status:200, headers:{'Content-Type':file.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain'}});
+}}};
+async function response(url, init) { return worker.fetch(new Request(url, init), env, {}); }
+const live = await response(config.origin + '/');
+assert.equal(live.status, 200);
+assert(!/noindex/i.test(live.headers.get('x-robots-tag') || ''));
+assert(live.headers.get('content-security-policy'));
+checks.push('Canonical production homepage is indexable and has a content security policy.');
+const preview = await response('https://preview.commercialscaffoldingmiltonkeynes.pages.dev/');
+assert.equal(preview.status, 200);
+assert(/noindex/i.test(preview.headers.get('x-robots-tag') || ''));
+checks.push('Pages preview sends an HTTP noindex header.');
+const quote = await response(config.origin + '/get-a-quote/');
+assert.equal(quote.status, 200);
+assert(/noindex/i.test(quote.headers.get('x-robots-tag') || ''));
+checks.push('The staged quote route resolves and remains noindex until enquiries are operational.');
+const www = await response('https://www.commercialscaffoldingmiltonkeynes.co.uk/project-brief/?test=1');
+assert([301,308].includes(www.status));
+assert.equal(www.headers.get('location'), config.origin + '/project-brief/?test=1');
+checks.push('www permanently redirects to the canonical apex while retaining path and query.');
+const missing = await response(config.origin + '/this-page-does-not-exist/');
+assert.equal(missing.status, 404);
+checks.push('A missing path retains HTTP 404.');
+const before = assetRequests;
+const enquiry = await response(config.origin + '/api/enquiry', {method:'POST', body:'SYNTHETIC_TEST_ONLY'});
+assert.equal(enquiry.status, 503);
+assert.equal(assetRequests, before);
+checks.push('Unconfigured enquiries return 503 without forwarding to assets.');
+const evidence = {checkedAt:new Date().toISOString(), checks};
+fs.writeFileSync(path.join(root, '../validation/worker-check.json'), JSON.stringify(evidence, null, 2));
+console.log(JSON.stringify(evidence, null, 2));
