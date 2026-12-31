@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "build:preview": "node scripts/build-vercel-preview.mjs",
+    "build:preview": "node scripts/build-vercel-preview.mjs --preview",
     "check": "node scripts/check.mjs",
     "check:worker": "node scripts/worker-check.mjs",
     "check:browser": "node scripts/browser-check.mjs",
-    "vercel-build": "npm run build:preview && npm run check && npm run check:worker"
+    "vercel-build": "node scripts/build-vercel-preview.mjs && npm run check && npm run check:worker && npm run check:vercel",
+    "build:production": "node scripts/build-vercel-preview.mjs --production",
+    "check:vercel": "node scripts/vercel-check.mjs"
   },
   "engines": {
     "node": ">=20"

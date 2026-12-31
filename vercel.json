@@ -7,7 +7,7 @@
   "git": {
     "deploymentEnabled": {
       "main": true,
-      "production": false
+      "production": true
     }
   }
 }

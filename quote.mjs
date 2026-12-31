@@ -2,7 +2,7 @@ const arrow = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24
 
 export const quoteForm = () => `<section class="quote-card quote-main" id="quote" aria-labelledby="quote-heading">
   <div class="quote-card-heading"><span class="form-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4H5v17h14V4h-3M9 10h6M9 14h6M9 18h4"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span><div><h2 id="quote-heading">Get a quote</h2><p>Tell us about your scaffolding job.</p></div></div>
-  <p class="quote-availability" id="quote-availability"><strong>Preview form.</strong> Enquiries are not being sent yet.</p>
+  <p class="quote-availability" id="quote-availability"><strong>Quote requests are not open yet.</strong> Nothing entered here will be sent.</p>
   <ol class="progress quote-progress" aria-label="Quote request progress" hidden><li id="quote-progress-project" aria-current="step"><span>1</span>Project details</li><li id="quote-progress-contact"><span>2</span>Contact details</li></ol>
   <form id="quote-form" action="/api/enquiry" method="post" novalidate aria-describedby="quote-availability">
     <div id="quote-errors" class="quote-errors" role="alert" tabindex="-1" hidden></div>
@@ -17,7 +17,7 @@ export const quoteForm = () => `<section class="quote-card quote-main" id="quote
     </fieldset>
     <section id="quote-contact-step" aria-labelledby="quote-contact-title">
       <h3 id="quote-contact-title" tabindex="-1">Contact details</h3>
-      <p class="quote-contact-note">Contact fields are disabled in this preview. Nothing is sent or saved.</p>
+      <p class="quote-contact-note">Quote requests are not open yet. Contact fields are disabled and nothing is sent or saved.</p>
       <fieldset id="quote-contact" disabled><legend class="visually-hidden">Contact information</legend>
         <div class="field"><label for="quote-name">Your name</label><input id="quote-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
         <div class="field"><label for="quote-email">Email address</label><input id="quote-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></div>
@@ -27,14 +27,14 @@ export const quoteForm = () => `<section class="quote-card quote-main" id="quote
       <button class="button" id="quote-submit" type="submit" disabled>Send quote request ${arrow}</button>
       <button class="back-button" id="quote-back" type="button" hidden>← Back to project details</button>
     </section>
-    <noscript><p class="form-next-note">This form preview needs JavaScript. Enquiries are currently closed.</p></noscript>
+    <noscript><p class="form-next-note">This form needs JavaScript. Enquiries are currently closed.</p></noscript>
   </form>
 </section>`;
 
 export const quotePage = {
   id:'quote',route:'/get-a-quote/',label:'Get a quote',
   title:'Get a Quote | Commercial Scaffolding Milton Keynes',
-  description:'Describe your commercial scaffolding project in Milton Keynes. Quote form preview for roof work, refurbishments and new builds.',noindex:true,
+  description:'Describe your commercial scaffolding project in Milton Keynes. Quote requests are not open yet.',noindex:true,
   body:`<div class="wrap breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Get a quote</span></div>
   <div class="wrap quote-page-layout"><header class="quote-page-copy"><p class="section-label">Commercial scaffolding</p><h1>Get a scaffolding quote</h1><p>Enter the site location, type of work and your preferred start date.</p><img src="/assets/scaffold-720.avif" alt="Scaffolding around a building exterior" width="720" height="1080"><p class="photo-credit"><a href="/about/#photography">Stock photograph</a></p><h2>Details to include</h2><ul><li>The building’s height and the work planned</li><li>How long you expect to need the scaffolding</li><li>Any entrances, deliveries or public routes affected</li></ul></header>${quoteForm()}</div>`
 };

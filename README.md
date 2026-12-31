@@ -1,9 +1,9 @@
 # Commercial Scaffolding Milton Keynes
 
-Source for https://commercialscaffoldingmiltonkeynes.vercel.app/.
-Intended live domain: https://commercialscaffoldingmiltonkeynes.co.uk/.
+Production domain: https://commercialscaffoldingmiltonkeynes.co.uk/.
+Staging: https://commercialscaffoldingmiltonkeynes.vercel.app/.
 
-The site is currently a preview. Quote contact fields and enquiry delivery are disabled.
+The domain launch was authorised on 31 December 2026. Quote contact fields and enquiry delivery remain disabled. Deployment readiness and DNS verification are recorded in the parent project launch notes.
 
 ## Development
 
@@ -23,13 +23,13 @@ npx wrangler pages dev dist --ip 127.0.0.1 --port 4173
 
 The existing Vercel project is `commercialscaffoldingmiltonkeynes` in the Session Media team. The repository root is the application root. `npm run vercel-build` creates Vercel Build Output API files and runs the static/Worker checks. Only `.vercel/output/static/` is published, with the routing and headers in `.vercel/output/config.json`.
 
-`main` creates Preview deployments through the Git integration. Vercel’s production branch is the reserved `production` branch; automatic deployment from it is disabled. After reviewing a preview, assign it to `commercialscaffoldingmiltonkeynes.vercel.app` with `vercel alias set` to update the shared staging link.
+`main` creates Preview deployments through the Git integration. The shared staging domain is assigned to that branch. `production` is the production branch and deploys to the .co.uk domain. Release tested source with a fast-forward push to `production`. The build reads `VERCEL_ENV`; local builds default to preview. Use `npm run build:production` for an explicit local production build.
 
-All staging pages are noindex. The quote endpoint returns 503 until a real receiving inbox and delivery integration are configured and tested. The registered .co.uk domain is not connected by this repository setup.
+All staging pages are noindex. Production has an indexable homepage and guides, robots.txt and a sitemap. Quote and legal pages remain noindex. Alternate production hostnames are noindex; www redirects to the apex. Vercel hosts both environments, while Cloudflare manages DNS. The quote endpoint returns 503 until a real receiving inbox and delivery integration are configured and tested.
 
 ## Browser checks
 
-With a local Pages server running, set `PLAYWRIGHT_MODULE` to an installed Playwright package and run `npm run check:browser`. The script expects axe-core in `../validation/tooling/node_modules/axe-core/`; screenshots and reports are saved outside the source directory in `../validation/`. `scripts/staging-check.mjs` verifies the public staging URL.
+With a local Pages server running, set `PLAYWRIGHT_MODULE` to an installed Playwright package and run `npm run check:browser`. The script expects axe-core in `../validation/tooling/node_modules/axe-core/`; screenshots and reports are saved outside the source directory in `../validation/`. `scripts/staging-check.mjs` verifies the public staging URL; add `--production` to check the live domain, indexing, HTTPS and www redirects. `npm run check:vercel` checks preview output; add `-- --production` when checking production output.
 
 ## Assets
 

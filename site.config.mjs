@@ -1,7 +1,7 @@
 export default Object.freeze({
   name: 'Commercial Scaffolding Milton Keynes',
   origin: 'https://commercialscaffoldingmiltonkeynes.co.uk',
-  revised: '2026-12-28',
+  revised: '2026-12-31',
   checked: '28 December 2026',
   releaseMode: 'planning',
   owner: {
